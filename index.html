@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rent Comps Agent — Concord</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --imperial: #003462;
+    --cobalt: #007BC1;
+    --charcoal: #535459;
+    --ash: #D0CFCD;
+    --bg: #F4F3F1;
+    --white: #FFFFFF;
+    --success: #2D7A4F;
+    --danger: #B91C1C;
+    --border: #E2E0DC;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--charcoal);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--imperial);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header .logo {
+    font-family: var(--mono);
+    color: var(--white);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  header .logo span { color: var(--cobalt); }
+  header .badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--ash);
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.08);
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+
+  .container { max-width: 820px; margin: 0 auto; padding: 36px 24px; }
+
+  .page-title { font-size: 22px; font-weight: 600; color: var(--imperial); margin-bottom: 4px; }
+  .page-sub { font-size: 13px; color: var(--charcoal); opacity: 0.7; margin-bottom: 32px; }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cobalt);
+    margin-bottom: 16px;
+  }
+  .card-sub {
+    font-size: 12px;
+    color: var(--charcoal);
+    opacity: 0.6;
+    margin-top: -10px;
+    margin-bottom: 16px;
+  }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  .field { display: flex; flex-direction: column; }
+  label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--charcoal);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input:focus { border-color: var(--cobalt); background: var(--white); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--imperial); color: var(--white); }
+  .btn-primary:hover { background: #004080; }
+  .btn-primary:disabled { background: var(--ash); cursor: not-allowed; }
+  .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--charcoal); }
+  .btn-secondary:hover { border-color: var(--cobalt); color: var(--cobalt); }
+
+  .reasoning-box {
+    background: var(--bg);
+    border-left: 3px solid var(--cobalt);
+    border-radius: 0 4px 4px 0;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--charcoal);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .stat {
+    background: var(--bg);
+    border-radius: 4px;
+    padding: 12px;
+    text-align: center;
+  }
+  .stat-val { font-size: 20px; font-weight: 600; color: var(--imperial); }
+  .stat-label { font-family: var(--mono); font-size: 10px; color: var(--charcoal); opacity: 0.6; margin-top: 3px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .email-subject {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--imperial);
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .email-body {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--charcoal);
+    white-space: pre-wrap;
+    outline: none;
+    min-height: 80px;
+  }
+  .email-body:focus { background: rgba(0,123,193,0.03); border-radius: 4px; padding: 8px; margin: -8px; }
+
+  .btn-row { display: flex; gap: 10px; align-items: center; margin-top: 16px; }
+
+  .loading-card {
+    text-align: center;
+    padding: 40px;
+  }
+  .spinner {
+    display: inline-block;
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-top-color: var(--cobalt);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin-bottom: 12px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-msg { font-family: var(--mono); font-size: 12px; color: var(--charcoal); opacity: 0.6; }
+
+  .error-card {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 6px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--danger);
+  }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Concord <span>|</span> Rent Comps Agent</div>
+  <div class="badge">BD Outreach Tool</div>
+</header>
+
+<div class="container">
+  <div class="page-title">Rent Gap Email Agent</div>
+  <div class="page-sub">Enter a lead — Claude analyzes the submarket and writes a personalized cold email.</div>
+
+  <!-- Config -->
+  <div class="card">
+    <div class="card-title">Configuration</div>
+    <div class="card-sub">Keys saved to localStorage — enter once</div>
+    <div class="grid2">
+      <div class="field">
+        <label>Anthropic API Key</label>
+        <input type="password" id="anthropicKey" placeholder="sk-ant-..." />
+      </div>
+      <div class="field">
+        <label>Sender Name</label>
+        <input type="text" id="senderName" placeholder="Brent Lammers" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Lead input -->
+  <div class="card">
+    <div class="card-title">Lead Info</div>
+    <div class="field" style="margin-bottom:16px">
+      <label>Property Address</label>
+      <input type="text" id="inAddress" placeholder="1234 W 6th St, Los Angeles, CA 90017" />
+    </div>
+    <div class="grid3">
+      <div class="field">
+        <label>Owner Name</label>
+        <input type="text" id="inOwnerName" placeholder="John Smith" />
+      </div>
+      <div class="field">
+        <label>Owner Email</label>
+        <input type="text" id="inOwnerEmail" placeholder="john@email.com" />
+      </div>
+      <div class="field">
+        <label>Unit Count</label>
+        <input type="text" id="inUnits" placeholder="24" />
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="runBtn" onclick="runAgent()">Generate Email</button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="card loading-card hidden" id="loadingCard">
+    <div class="spinner"></div>
+    <div class="loading-msg" id="loadingMsg">Analyzing property...</div>
+  </div>
+
+  <!-- Error -->
+  <div class="error-card hidden" id="errorCard"></div>
+
+  <!-- Results -->
+  <div id="resultsSection" class="hidden">
+
+    <div class="card">
+      <div class="card-title">Market Analysis</div>
+      <div class="reasoning-box" id="reasoningBox"></div>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-val" id="statBR">—</div>
+          <div class="stat-label">Bedroom Tier</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="statMedian">—</div>
+          <div class="stat-label">Est. Median Rent</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="statHigh">—</div>
+          <div class="stat-label">Est. High End</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Generated Email</div>
+      <div class="email-subject" id="emailSubject"></div>
+      <div class="email-body" id="emailBody" contenteditable="true"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="copyEmail()" id="copyBtn">Copy Email</button>
+        <button class="btn btn-secondary" onclick="resetForm()">New Lead</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Persist config
+['anthropicKey', 'senderName'].forEach(id => {
+  const el = $(id);
+  const saved = localStorage.getItem('rcLocal_' + id);
+  if (saved) el.value = saved;
+  el.addEventListener('input', () => localStorage.setItem('rcLocal_' + id, el.value));
+});
+
+async function callClaude(apiKey, prompt, maxTokens) {
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: maxTokens,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  const data = await resp.json();
+  if (data.error) throw new Error(data.error.message);
+  const raw = data.content?.[0]?.text || '';
+  return JSON.parse(raw.replace(/```json|```/g, '').trim());
+}
+
+function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
+
+async function runAgent() {
+  const apiKey    = $('anthropicKey').value.trim();
+  const address   = $('inAddress').value.trim();
+  const ownerName = $('inOwnerName').value.trim();
+  const units     = $('inUnits').value.trim();
+  const sender    = $('senderName').value.trim() || 'Brent Lammers';
+
+  if (!apiKey)             { alert('Enter your Anthropic API key.'); return; }
+  if (!address || !ownerName) { alert('Address and owner name are required.'); return; }
+
+  $('errorCard').classList.add('hidden');
+  $('resultsSection').classList.add('hidden');
+  $('loadingCard').classList.remove('hidden');
+  $('runBtn').disabled = true;
+
+  try {
+    $('loadingMsg').textContent = 'Analyzing property and submarket...';
+
+    const analysis = await callClaude(apiKey, `You are an expert in Los Angeles multifamily real estate with deep knowledge of current rental market conditions by neighborhood.
+
+Property address: ${address}
+Unit count: ${units || 'unknown'}
+
+Provide:
+1. bedrooms - most representative bedroom count. Under 10 units: lean 1BR. 10-30 units: 2BR. 30+: 2BR. Override for neighborhood: dense urban LA (Koreatown, DTLA, Hollywood, Westlake, MacArthur Park, Silver Lake) lean 1BR; suburban/family areas (Sherman Oaks, Encino, Chatsworth, San Pedro, Torrance) lean 2-3BR.
+2. median_rent - current estimated median monthly rent in dollars for that bedroom count in this specific neighborhood. Be specific and realistic.
+3. high_rent - estimated 75th percentile rent for the same.
+4. reasoning - one concise sentence naming the neighborhood and explaining your estimates.
+
+Return ONLY valid JSON:
+{"bedrooms": 2, "median_rent": 2400, "high_rent": 2900, "reasoning": "..."}`, 200);
+
+    $('reasoningBox').textContent = analysis.reasoning;
+    $('statBR').textContent = analysis.bedrooms + 'BR';
+    $('statMedian').textContent = fmt(analysis.median_rent);
+    $('statHigh').textContent = fmt(analysis.high_rent);
+
+    $('loadingMsg').textContent = 'Writing email...';
+
+    const email = await callClaude(apiKey, `Write a cold outreach email from ${sender}, Director of Business Development at Concord Property Management (Beverly Hills, 24 years experience, ~6,300 multifamily units across LA, fully vertically integrated: leasing, maintenance, construction, accounting, remediation).
+
+Property: ${address}
+Owner: ${ownerName}
+Units: ${units || 'unknown'}
+Submarket data (${analysis.bedrooms}BR): estimated median ${fmt(analysis.median_rent)}/mo, high end ${fmt(analysis.high_rent)}/mo
+
+Rules:
+- Open with a specific, grounded observation about rent levels in this neighborhood — make it feel like you know the submarket cold
+- Connect it to Concord's leasing capability as a practical way to capture or protect that rate
+- 4-6 sentences max, warm, direct, non-pushy
+- Soft CTA for a brief call or quick reply
+- No signature block
+- No em dashes
+- No openers like "I hope this finds you well", "I wanted to reach out", "I came across your property"
+- Do not reference how you obtained the rent data
+
+Return ONLY valid JSON: {"subject": "...", "body": "..."}`, 500);
+
+    $('emailSubject').textContent = email.subject;
+    $('emailBody').textContent = email.body;
+
+    $('loadingCard').classList.add('hidden');
+    $('resultsSection').classList.remove('hidden');
+
+  } catch (err) {
+    $('loadingCard').classList.add('hidden');
+    $('errorCard').classList.remove('hidden');
+    $('errorCard').textContent = 'Error: ' + err.message;
+  }
+
+  $('runBtn').disabled = false;
+}
+
+function copyEmail() {
+  const subject = $('emailSubject').textContent;
+  const body = $('emailBody').textContent;
+  navigator.clipboard.writeText('Subject: ' + subject + '\n\n' + body);
+  const btn = $('copyBtn');
+  btn.textContent = 'Copied';
+  setTimeout(() => btn.textContent = 'Copy Email', 1500);
+}
+
+function resetForm() {
+  ['inAddress','inOwnerName','inOwnerEmail','inUnits'].forEach(id => $(id).value = '');
+  $('resultsSection').classList.add('hidden');
+  $('errorCard').classList.add('hidden');
+}
+</script>
+</body>
+</html>
